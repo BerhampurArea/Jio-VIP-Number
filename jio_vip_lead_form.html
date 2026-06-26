@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jio VIP Number — Book Your Lucky Number</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --jio-blue: #003b8e;
+  --jio-mid:  #0057c8;
+  --jio-sky:  #1a7fd4;
+  --jio-gold: #FFD700;
+  --jio-gold-dark: #B8860B;
+  --bg: #f0f4fa;
+  --white: #ffffff;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(0,59,142,0.10);
+  --shadow-lg: 0 8px 32px rgba(0,59,142,0.14);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+.site-header {
+  background: linear-gradient(135deg, var(--jio-blue) 0%, var(--jio-mid) 60%, var(--jio-sky) 100%);
+  padding: 18px 20px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.site-header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 80% 50%, rgba(255,255,255,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+.header-inner { max-width: 900px; margin: 0 auto; position: relative; }
+.header-logo {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-bottom: 8px;
+}
+.logo-circle {
+  width: 48px; height: 48px; background: var(--white);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 17px; color: var(--jio-blue);
+  flex-shrink: 0;
+}
+.logo-text { font-size: 22px; font-weight: 700; color: var(--white); letter-spacing: 0.3px; }
+.header-tagline { font-size: 13px; color: rgba(255,255,255,0.82); margin-top: 4px; }
+.gold-pill {
+  display: inline-block; background: var(--jio-gold);
+  color: var(--jio-blue); font-size: 11px; font-weight: 700;
+  padding: 4px 14px; border-radius: 20px; margin-top: 10px;
+  letter-spacing: 0.4px;
+}
+
+/* ── Layout ── */
+.main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+
+/* ── Section titles ── */
+.section-title {
+  font-size: 17px; font-weight: 700; color: var(--jio-blue);
+  margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+}
+.section-title::after {
+  content: ''; flex: 1; height: 2px;
+  background: linear-gradient(90deg, var(--jio-sky), transparent);
+  border-radius: 2px;
+}
+
+/* ── Legend ── */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 10px;
+  margin-bottom: 14px;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted); font-weight: 500;
+}
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ── Category Grid ── */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 32px;
+}
+.cat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 12px 12px 10px;
+  border: 1.5px solid var(--border);
+  display: flex; flex-direction: column; gap: 4px;
+  box-shadow: var(--shadow);
+  transition: transform 0.18s, box-shadow 0.18s;
+  cursor: default;
+}
+.cat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.cat-card.premium  { border-left: 4px solid #F59E0B; background: #FFFBEB; }
+.cat-card.popular  { border-left: 4px solid #10B981; background: #F0FDF4; }
+.cat-card.unique   { border-left: 4px solid #8B5CF6; background: #F5F3FF; }
+.cat-card.standard { border-left: 4px solid #3B82F6; background: #EFF6FF; }
+.cat-top { display: flex; align-items: center; justify-content: space-between; }
+.cat-icon { font-size: 18px; line-height: 1; }
+.cat-badge {
+  font-size: 9px; font-weight: 600;
+  padding: 2px 7px; border-radius: 20px;
+}
+.b-premium  { background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; }
+.b-popular  { background: #D1FAE5; color: #065F46; border: 1px solid #10B981; }
+.b-unique   { background: #EDE9FE; color: #5B21B6; border: 1px solid #8B5CF6; }
+.b-standard { background: #DBEAFE; color: #1E40AF; border: 1px solid #3B82F6; }
+.cat-name { font-size: 12px; font-weight: 600; color: #1a1a2e; line-height: 1.3; }
+.cat-desc { font-size: 10px; color: var(--muted); font-style: italic; }
+.cat-eg   { font-size: 10px; color: #888; font-family: 'Courier New', monospace; }
+
+/* ── Form Card ── */
+.form-card {
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+}
+.form-header {
+  background: linear-gradient(135deg, var(--jio-blue), var(--jio-mid));
+  padding: 18px 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.form-header-icon {
+  width: 46px; height: 46px; background: rgba(255,255,255,0.15);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.form-header-text h2 { font-size: 18px; font-weight: 700; color: var(--white); }
+.form-header-text p  { font-size: 12px; color: rgba(255,255,255,0.78); margin-top: 3px; }
+.form-body { padding: 24px; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .form-row { grid-template-columns: 1fr; } }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-group label {
+  font-size: 12px; font-weight: 600; color: var(--jio-blue);
+  display: flex; align-items: center; gap: 5px;
+}
+.form-group label .req { color: #e53e3e; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 13.5px; font-family: inherit;
+  color: var(--text);
+  background: #f8fafc;
+  transition: border-color 0.18s, box-shadow 0.18s;
+  outline: none;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--jio-mid);
+  box-shadow: 0 0 0 3px rgba(0,87,200,0.12);
+  background: var(--white);
+}
+.form-group input.error,
+.form-group select.error { border-color: #e53e3e; }
+.err-msg { font-size: 11px; color: #e53e3e; display: none; }
+.err-msg.show { display: block; }
+
+.form-group textarea { resize: vertical; min-height: 72px; }
+
+.category-select-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 7px;
+  margin-top: 4px;
+}
+.cat-checkbox {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 9px;
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #374151;
+  background: #f8fafc;
+  transition: all 0.15s;
+  user-select: none;
+}
+.cat-checkbox:hover { border-color: var(--jio-mid); background: #eff6ff; }
+.cat-checkbox input[type="checkbox"] { accent-color: var(--jio-mid); width: 14px; height: 14px; }
+.cat-checkbox.checked { border-color: var(--jio-mid); background: #dbeafe; color: var(--jio-blue); font-weight: 600; }
+
+.submit-btn {
+  width: 100%; padding: 13px;
+  background: linear-gradient(135deg, var(--jio-blue), var(--jio-mid));
+  color: var(--white); font-size: 15px; font-weight: 700;
+  border: none; border-radius: 10px;
+  cursor: pointer; letter-spacing: 0.4px;
+  transition: opacity 0.18s, transform 0.18s;
+  margin-top: 4px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.submit-btn:hover   { opacity: 0.92; transform: translateY(-1px); }
+.submit-btn:active  { transform: translateY(0); }
+.submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ── Toast / Success ── */
+.toast {
+  display: none;
+  position: fixed; bottom: 24px; right: 24px;
+  background: #065F46; color: #fff;
+  padding: 14px 20px; border-radius: 10px;
+  font-size: 14px; font-weight: 600;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  z-index: 9999;
+  animation: slideUp 0.3s ease;
+  max-width: 320px;
+}
+.toast.error-toast { background: #7f1d1d; }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Spinner ── */
+.spinner {
+  width: 18px; height: 18px;
+  border: 3px solid rgba(255,255,255,0.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Footer ── */
+.site-footer {
+  background: var(--jio-blue); color: rgba(255,255,255,0.7);
+  text-align: center; padding: 16px;
+  font-size: 11.5px; margin-top: 40px;
+}
+.site-footer span { color: var(--jio-gold); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="header-logo">
+      <div class="logo-circle">Jio</div>
+      <div class="logo-text">🌟 Jio VIP Number Booking</div>
+    </div>
+    <div class="header-tagline">Choose your lucky number from 23 exclusive categories</div>
+    <div class="gold-pill">📞 Limited Numbers — Book Now!</div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- ── CATEGORY DISPLAY BOARD ── -->
+  <div class="section-title">📋 Available VIP Number Categories</div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#F59E0B"></div> Premium — Rarest &amp; highest value</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#10B981"></div> Popular — High demand picks</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#8B5CF6"></div> Unique — Special patterns</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#3B82F6"></div> Standard — Great value choices</div>
+  </div>
+
+  <div class="cat-grid">
+    <div class="cat-card premium">
+      <div class="cat-top"><div class="cat-icon">🔢</div><span class="cat-badge b-premium">✦ Premium</span></div>
+      <div class="cat-name">Numerology Numbers</div>
+      <div class="cat-desc">Lucky digits by birth date</div>
+      <div class="cat-eg">e.g. 98765-43210</div>
+    </div>
+    <div class="cat-card premium">
+      <div class="cat-top"><div class="cat-icon">⭐</div><span class="cat-badge b-premium">✦ Premium</span></div>
+      <div class="cat-name">Penta Numbers</div>
+      <div class="cat-desc">5 same digits in a row</div>
+      <div class="cat-eg">e.g. 98-99999-000</div>
+    </div>
+    <div class="cat-card premium">
+      <div class="cat-top"><div class="cat-icon">🔯</div><span class="cat-badge b-premium">✦ Premium</span></div>
+      <div class="cat-name">Hexa Numbers</div>
+      <div class="cat-desc">6 same digits in sequence</div>
+      <div class="cat-eg">e.g. 91-111111-00</div>
+    </div>
+    <div class="cat-card premium">
+      <div class="cat-top"><div class="cat-icon">8️⃣</div><span class="cat-badge b-premium">✦ Premium</span></div>
+      <div class="cat-name">Octa Numbers</div>
+      <div class="cat-desc">8 same digits — ultra rare</div>
+      <div class="cat-eg">e.g. 98-00000000</div>
+    </div>
+    <div class="cat-card popular">
+      <div class="cat-top"><div class="cat-icon">🪞</div><span class="cat-badge b-popular">★ Popular</span></div>
+      <div class="cat-name">Mirror Numbers</div>
+      <div class="cat-desc">Reads same forwards &amp; back</div>
+      <div class="cat-eg">e.g. 987-66-789</div>
+    </div>
+    <div class="cat-card popular">
+      <div class="cat-top"><div class="cat-icon">🔁</div><span class="cat-badge b-popular">★ Popular</span></div>
+      <div class="cat-name">Semi-Mirror</div>
+      <div class="cat-desc">Partial mirror pattern</div>
+      <div class="cat-eg">e.g. 99-88-77-6655</div>
+    </div>
+    <div class="cat-card popular">
+      <div class="cat-top"><div class="cat-icon">📈</div><span class="cat-badge b-popular">★ Popular</span></div>
+      <div class="cat-name">123456 Numbers</div>
+      <div class="cat-desc">Sequential running digits</div>
+      <div class="cat-eg">e.g. 981-234-5678</div>
+    </div>
+    <div class="cat-card popular">
+      <div class="cat-top"><div class="cat-icon">🕌</div><span class="cat-badge b-popular">★ Popular</span></div>
+      <div class="cat-name">786 Numbers</div>
+      <div class="cat-desc">Sacred 786 in the number</div>
+      <div class="cat-eg">e.g. 98786-00000</div>
+    </div>
+    <div class="cat-card popular">
+      <div class="cat-top"><div class="cat-icon">🔑</div><span class="cat-badge b-popular">★ Popular</span></div>
+      <div class="cat-name">11-12-13 Numbers</div>
+      <div class="cat-desc">Date-like digit sequence</div>
+      <div class="cat-eg">e.g. 98-11-12-13-14</div>
+    </div>
+    <div class="cat-card unique">
+      <div class="cat-top"><div class="cat-icon">💎</div><span class="cat-badge b-unique">◆ Unique</span></div>
+      <div class="cat-name">Unique Numbers</div>
+      <div class="cat-desc">One-of-a-kind rare combos</div>
+      <div class="cat-eg">e.g. 99999-00-099</div>
+    </div>
+    <div class="cat-card unique">
+      <div class="cat-top"><div class="cat-icon">🔀</div><span class="cat-badge b-unique">◆ Unique</span></div>
+      <div class="cat-name">XY-XY-XY</div>
+      <div class="cat-desc">Pair repeated 3 times</div>
+      <div class="cat-eg">e.g. 98-78-78-7878</div>
+    </div>
+    <div class="cat-card unique">
+      <div class="cat-top"><div class="cat-icon">🔡</div><span class="cat-badge b-unique">◆ Unique</span></div>
+      <div class="cat-name">ABCD-ABCD</div>
+      <div class="cat-desc">4-digit block repeated</div>
+      <div class="cat-eg">e.g. 98-1234-1234</div>
+    </div>
+    <div class="cat-card unique">
+      <div class="cat-top"><div class="cat-icon">🧩</div><span class="cat-badge b-unique">◆ Unique</span></div>
+      <div class="cat-name">AAAA-BBBB</div>
+      <div class="cat-desc">Two 4-digit same blocks</div>
+      <div class="cat-eg">e.g. 98-1111-9999</div>
+    </div>
+    <div class="cat-card unique">
+      <div class="cat-top"><div class="cat-icon">🎨</div><span class="cat-badge b-unique">◆ Unique</span></div>
+      <div class="cat-name">AAAA-Middle</div>
+      <div class="cat-desc">4 same digits in center</div>
+      <div class="cat-eg">e.g. 981-1111-500</div>
+    </div>
+    <div class="cat-card unique">
+      <div class="cat-top"><div class="cat-icon">🔁</div><span class="cat-badge b-unique">◆ Unique</span></div>
+      <div class="cat-name">AB-XY-AB-XY</div>
+      <div class="cat-desc">Alternating block pattern</div>
+      <div class="cat-eg">e.g. 98-12-34-12-34</div>
+    </div>
+    <div class="cat-card standard">
+      <div class="cat-top"><div class="cat-icon">🔄</div><span class="cat-badge b-standard">● Standard</span></div>
+      <div class="cat-name">ABC-ABC Numbers</div>
+      <div class="cat-desc">3-digit block repeated twice</div>
+      <div class="cat-eg">e.g. 98-123-123-00</div>
+    </div>
+    <div class="cat-card standard">
+      <div class="cat-top"><div class="cat-icon">🔃</div><span class="cat-badge b-standard">● Standard</span></div>
+      <div class="cat-name">AB-AB Numbers</div>
+      <div class="cat-desc">2-digit pair repeated</div>
+      <div class="cat-eg">e.g. 98-78-78-7878</div>
+    </div>
+    <div class="cat-card standard">
+      <div class="cat-top"><div class="cat-icon">4️⃣</div><span class="cat-badge b-standard">● Standard</span></div>
+      <div class="cat-name">AAAA Ending</div>
+      <div class="cat-desc">Last 4 digits all same</div>
+      <div class="cat-eg">e.g. 98123-0000</div>
+    </div>
+    <div class="cat-card standard">
+      <div class="cat-top"><div class="cat-icon">3️⃣</div><span class="cat-badge b-standard">● Standard</span></div>
+      <div class="cat-name">AAA Ending</div>
+      <div class="cat-desc">Last 3 digits all same</div>
+      <div class="cat-eg">e.g. 98765-000-55</div>
+    </div>
+    <div class="cat-card standard">
+      <div class="cat-top"><div class="cat-icon">📐</div><span class="cat-badge b-standard">● Standard</span></div>
+      <div class="cat-name">Doubling Numbers</div>
+      <div class="cat-desc">Each digit doubles next</div>
+      <div class="cat-eg">e.g. 98-12-24-4880</div>
+    </div>
+    <div class="cat-card standard">
+      <div class="cat-top"><div class="cat-icon">🎯</div><span class="cat-badge b-standard">● Standard</span></div>
+      <div class="cat-name">AAA-BBB</div>
+      <div class="cat-desc">Two 3-digit same blocks</div>
+      <div class="cat-eg">e.g. 98-122-2333</div>
+    </div>
+    <div class="cat-card standard">
+      <div class="cat-top"><div class="cat-icon">🔢</div><span class="cat-badge b-standard">● Standard</span></div>
+      <div class="cat-name">3 Digit Numbers</div>
+      <div class="cat-desc">Prominent 3-digit combo</div>
+      <div class="cat-eg">e.g. 98765-43333</div>
+    </div>
+    <div class="cat-card standard">
+      <div class="cat-top"><div class="cat-icon">🎪</div><span class="cat-badge b-standard">● Standard</span></div>
+      <div class="cat-name">AAA-Middle</div>
+      <div class="cat-desc">3 same digits in center</div>
+      <div class="cat-eg">e.g. 981-111-5500</div>
+    </div>
+  </div>
+
+  <!-- ── LEAD CAPTURE FORM ── -->
+  <div class="section-title">📝 Book Your VIP Number — Fill Details Below</div>
+
+  <div class="form-card">
+    <div class="form-header">
+      <div class="form-header-icon">📋</div>
+      <div class="form-header-text">
+        <h2>Customer Lead Registration</h2>
+        <p>Our executive will call you within 24 hours with available options</p>
+      </div>
+    </div>
+
+    <div class="form-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label>👤 Customer Name <span class="req">*</span></label>
+          <input type="text" id="custName" placeholder="Full name" maxlength="80">
+          <span class="err-msg" id="errName">Please enter customer name</span>
+        </div>
+        <div class="form-group">
+          <label>📱 Mobile Number <span class="req">*</span></label>
+          <input type="tel" id="custMobile" placeholder="10-digit mobile number" maxlength="10">
+          <span class="err-msg" id="errMobile">Enter valid 10-digit mobile number</span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>🏠 Current Jio Number</label>
+          <input type="tel" id="currentNum" placeholder="Existing Jio number (if any)" maxlength="10">
+        </div>
+        <div class="form-group">
+          <label>📍 Pin Code <span class="req">*</span></label>
+          <input type="text" id="pinCode" placeholder="6-digit PIN code" maxlength="6">
+          <span class="err-msg" id="errPin">Enter valid 6-digit PIN code</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>🏘️ Address / Area <span class="req">*</span></label>
+        <textarea id="custAddress" placeholder="House / Shop No., Street, Area, City"></textarea>
+        <span class="err-msg" id="errAddress">Please enter address</span>
+      </div>
+
+      <div class="form-group">
+        <label>🌟 Preferred Number Category <span style="color:var(--muted);font-weight:400">(select one or more)</span></label>
+        <div class="category-select-grid" id="catGrid">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>💰 Budget Range</label>
+          <select id="budget">
+            <option value="">— Select budget —</option>
+            <option value="Below ₹500">Below ₹500</option>
+            <option value="₹500 – ₹1,000">₹500 – ₹1,000</option>
+            <option value="₹1,000 – ₹5,000">₹1,000 – ₹5,000</option>
+            <option value="₹5,000 – ₹20,000">₹5,000 – ₹20,000</option>
+            <option value="Above ₹20,000">Above ₹20,000</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>📡 Source / Channel</label>
+          <select id="source">
+            <option value="">— How did they hear? —</option>
+            <option value="Walk-in">Walk-in (Jio Store)</option>
+            <option value="WhatsApp">WhatsApp Campaign</option>
+            <option value="Retailer Referral">Retailer Referral</option>
+            <option value="Friend / Family">Friend / Family</option>
+            <option value="Social Media">Social Media</option>
+            <option value="Distributor">Distributor</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>📝 Remarks / Special Request</label>
+        <input type="text" id="remarks" placeholder="Any special number preference or notes" maxlength="200">
+      </div>
+
+      <button class="submit-btn" id="submitBtn" onclick="submitLead()">
+        <span id="btnText">🌟 Submit Lead &amp; Book VIP Number</span>
+        <div class="spinner" id="spinner"></div>
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Jio VIP Number Booking &nbsp;|&nbsp; Berhampur Area &nbsp;|&nbsp;
+  Powered by <span>Reliance Jio Infocomm Ltd.</span>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CONFIGURATION ──────────────────────────────────────────
+// STEP 1: Paste your Google Apps Script Web App URL here after deployment
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx3JOEaFkJh40y2UsLvzdD8yZYWDLmAxltWq-n3E-4rK8S2i_7gVMYSMao-MKNQ9QqB9Q/exec";
+// ────────────────────────────────────────────────────────────
+
+const CATEGORIES = [
+  "Numerology Numbers","Penta Numbers","Hexa Numbers","Octa Numbers",
+  "Mirror Numbers","Semi-Mirror","123456 Numbers","786 Numbers",
+  "11-12-13 Numbers","Unique Numbers","XY-XY-XY","ABCD-ABCD",
+  "AAAA-BBBB","AAAA-Middle","AB-XY-AB-XY","ABC-ABC Numbers",
+  "AB-AB Numbers","AAAA Ending","AAA Ending","Doubling Numbers",
+  "AAA-BBB","3 Digit Numbers","AAA-Middle"
+];
+
+// Build checkbox grid
+const grid = document.getElementById('catGrid');
+CATEGORIES.forEach(cat => {
+  const label = document.createElement('label');
+  label.className = 'cat-checkbox';
+  label.innerHTML = `<input type="checkbox" value="${cat}"> ${cat}`;
+  label.querySelector('input').addEventListener('change', function() {
+    label.classList.toggle('checked', this.checked);
+  });
+  grid.appendChild(label);
+});
+
+function getCheckedCategories() {
+  return [...document.querySelectorAll('#catGrid input:checked')].map(i => i.value).join(', ');
+}
+
+function validate() {
+  let ok = true;
+  const name   = document.getElementById('custName').value.trim();
+  const mobile = document.getElementById('custMobile').value.trim();
+  const pin    = document.getElementById('pinCode').value.trim();
+  const addr   = document.getElementById('custAddress').value.trim();
+
+  const show = (id, el, cond) => {
+    document.getElementById(id).classList.toggle('show', !cond);
+    document.getElementById(el).classList.toggle('error', !cond);
+    if (!cond) ok = false;
+  };
+  show('errName',    'custName',   name.length >= 2);
+  show('errMobile',  'custMobile', /^[6-9]\d{9}$/.test(mobile));
+  show('errPin',     'pinCode',    /^\d{6}$/.test(pin));
+  show('errAddress', 'custAddress', addr.length >= 5);
+  return ok;
+}
+
+function showToast(msg, isError = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast' + (isError ? ' error-toast' : '');
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 4500);
+}
+
+async function submitLead() {
+  if (!validate()) return;
+
+  const btn     = document.getElementById('submitBtn');
+  const btnText = document.getElementById('btnText');
+  const spinner = document.getElementById('spinner');
+
+  btn.disabled       = true;
+  btnText.textContent = 'Submitting…';
+  spinner.style.display = 'block';
+
+  const payload = {
+    timestamp:   new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+    custName:    document.getElementById('custName').value.trim(),
+    custMobile:  document.getElementById('custMobile').value.trim(),
+    currentNum:  document.getElementById('currentNum').value.trim(),
+    pinCode:     document.getElementById('pinCode').value.trim(),
+    custAddress: document.getElementById('custAddress').value.trim(),
+    categories:  getCheckedCategories() || 'Not specified',
+    budget:      document.getElementById('budget').value || 'Not specified',
+    source:      document.getElementById('source').value || 'Not specified',
+    remarks:     document.getElementById('remarks').value.trim() || '-',
+    status:      'New Lead'
+  };
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    showToast('✅ Lead submitted successfully! Our team will call soon.');
+    document.querySelectorAll('#catGrid input').forEach(i => { i.checked = false; });
+    document.querySelectorAll('.cat-checkbox').forEach(l => l.classList.remove('checked'));
+    ['custName','custMobile','currentNum','pinCode','custAddress','remarks'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('budget').value = '';
+    document.getElementById('source').value = '';
+  } catch (e) {
+    showToast('❌ Submission failed. Please check connection and try again.', true);
+  } finally {
+    btn.disabled = false;
+    btnText.innerHTML = '🌟 Submit Lead &amp; Book VIP Number';
+    spinner.style.display = 'none';
+  }
+}
+</script>
+</body>
+</html>
